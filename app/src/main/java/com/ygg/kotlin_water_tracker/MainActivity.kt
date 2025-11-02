@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun WaterTracker() {
-    var waterCount by remember { mutableStateOf(100) }
+    var waterCount by remember { mutableStateOf(0) }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -73,7 +73,7 @@ fun WaterTracker() {
 
         Button(
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary),
-            onClick = { waterCount = 250 },
+            onClick = { waterCount += 250 },
             shape = RoundedCornerShape(4.dp)
         ) {
             Text(
