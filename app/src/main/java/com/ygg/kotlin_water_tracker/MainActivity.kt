@@ -46,6 +46,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WaterTracker() {
     var waterCount by remember { mutableStateOf(0) }
+    // days in a row of user drinking >= 1500ml per day
+    var goodDrinkingStreak by remember { mutableStateOf(0) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -83,6 +86,36 @@ fun WaterTracker() {
                 color = Color.White
             )
         }
+
+        Spacer(modifier = Modifier.height(96.dp))
+
+        Button(
+            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary),
+            onClick = {
+                when {
+                    waterCount >= 1500 -> goodDrinkingStreak++
+                    else -> goodDrinkingStreak = 0
+                }
+                waterCount = 0
+            },
+            shape = RoundedCornerShape(4.dp)
+        ) {
+            Text(
+                text = "Завершить день",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "Дней правильного питья подряд: $goodDrinkingStreak",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.secondary,
+        )
     }
 }
 
